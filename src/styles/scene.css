@@ -161,3 +161,7 @@
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .stamp-down { animation: stamp-down 0.5s cubic-bezier(0.3, 0, 0.2, 1) 0.35s both; }
 @keyframes stamp-down { 0% { transform: scale(2.6); opacity: 0; } 60% { transform: scale(0.96); opacity: 1; } 100% { transform: scale(1); } }
+
+/* The picture-telegraph draws one line at a time. */
+.scan { animation: scan 2.6s steps(38) both; }
+@keyframes scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }

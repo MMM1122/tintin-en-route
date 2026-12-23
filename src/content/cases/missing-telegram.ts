@@ -491,3 +491,10 @@ export const hints: { unless: EvidenceId[] | InsightId[]; needs?: EvidenceId[]; 
   { unless: ["b-envelope"], needs: ["rule12", "envelope"], text: "LAY THE NOTICE BESIDE THE ENVELOPE STOP EDITOR" },
   { unless: [], text: "EVERYONE HAS AN ANSWER STOP HAS ANYONE CHECKED THE QUESTION STOP EDITOR" },
 ];
+
+export const frontPage = {
+  headline: "Telegram Not Stolen. Telegram Not Even There.",
+  standfirst: "It was in Bellhaven all night, with its seal on. The train was searched twice.",
+  next: "So what did it say?",
+  lead: "Odile Renn sent it on by the morning train, against a signature this time. The Society in Karst read it, shrugged, and passed it to you.",
+};

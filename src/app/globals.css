@@ -13,6 +13,10 @@
   --color-ocean: #729daf;
   --color-midnight: #172638;
   --color-violet: #5b4a86;
+  --color-straw: #ebcb7e;
+  --color-sand: #e6cf9f;
+  --color-rose: #e3a48c;
+  --color-sky: #a9c8ce;
   --font-title: var(--f-title), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--f-sans), "Gill Sans", "Trebuchet MS", sans-serif;
   --font-type: var(--f-type), "Courier New", monospace;

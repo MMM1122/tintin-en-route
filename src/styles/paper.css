@@ -84,6 +84,7 @@ dialog.sheet::backdrop {
   box-shadow: 2px 3px 0 var(--color-ink);
 }
 .btn[aria-pressed="true"],
+.btn[aria-pressed="true"]:hover:not(:disabled),
 .btn[aria-checked="true"] {
   background: var(--color-ink);
   color: var(--color-ivory);

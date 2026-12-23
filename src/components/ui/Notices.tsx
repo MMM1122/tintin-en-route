@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { C, Ink } from "@/components/illustrations/kit";
 import { useUi, type Notice } from "@/store/ui";
 
@@ -32,8 +32,16 @@ function Slip({ notice }: { notice: Notice }) {
 
 export function Notices() {
   const notices = useUi((s) => s.notices);
+  const box = useRef<HTMLDivElement>(null);
+  // Shown in the top layer, and raised again for each new slip, so an open sheet never covers the news.
+  useEffect(() => {
+    const el = box.current;
+    if (!el?.showPopover) return;
+    if (el.matches(":popover-open")) el.hidePopover();
+    if (notices.length) el.showPopover();
+  }, [notices]);
   return (
-    <div role="status" aria-live="polite" className="no-print pointer-events-none fixed right-3 bottom-4 z-80 flex w-[min(340px,calc(100vw-24px))] flex-col gap-3">
+    <div ref={box} popover="manual" role="status" aria-live="polite" className="no-print pointer-events-none fixed inset-auto right-3 bottom-4 m-0 hidden overflow-visible border-0 bg-transparent p-0 text-ink open:flex w-[min(340px,calc(100vw-24px))] flex-col gap-3">
       {notices.map((n) => <Slip key={n.id} notice={n} />)}
     </div>
   );

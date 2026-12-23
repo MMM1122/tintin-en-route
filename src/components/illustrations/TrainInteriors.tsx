@@ -71,7 +71,7 @@ export const BoltedDoor = () => (
     <path d="M1340 90H1580V760H1340Z" fill={C.walnut} /><path d="M1362 112H1558V760H1362Z" fill={C.oak} /><path d="M1386 140H1534V400H1386Z" fill={C.night} /><Shade d="M1386 140H1470L1386 320Z" fill={C.ivory} o={0.24} />
     <path d="M1386 640H1534V740H1386Z" fill={C.walnut} strokeWidth="2.4" /><path d="M1372 470H1440V492H1372Z" fill={C.mustard} /><path d="M1352 476H1400V486H1352Z" fill={C.steel} /><path d="M1420 470v-10" strokeWidth="7" />
     <path d="M1380 530H1412V586H1380Z" fill={C.mustard} strokeWidth="2.6" /><path d="M1396 542v14" strokeWidth="5" /><path d="M1396 570h34" strokeWidth="9" /><path d="M1396 570h34" strokeWidth="4" stroke={C.mustard} />
-    <text x="1460" y="620" textAnchor="middle" fontFamily="var(--font-title)" fontSize="40" fill={C.straw} stroke="none" transform="translate(2920 0) scale(-1 1)">4</text>
+    <text x="1460" y="300" textAnchor="middle" fontFamily="var(--font-title)" fontSize="64" fill={C.straw} stroke="none" transform="translate(2920 0) scale(-1 1)">4</text>
   </Ink>
 );
 
