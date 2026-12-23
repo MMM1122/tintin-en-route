@@ -35,7 +35,7 @@ export function Hotspot({
     }
   };
   const text = tag ?? label;
-  const tw = text.length * 13.2 + 34;
+  const tw = text.length * 10.9 + 36;
   const tx = Math.min(1590 - tw, Math.max(10, x + w / 2 - tw / 2));
   const ty = tagSide === "top" ? y - 50 : y + h + 12;
 

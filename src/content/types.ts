@@ -57,7 +57,7 @@ export interface Evidence {
 }
 
 /** What a theory says became of the telegram. */
-export type Mechanism = "taken" | "swapped" | "courier" | "never-aboard" | "unsure";
+export type Mechanism = "taken" | "swapped" | "courier" | "never-aboard" | "mislaid" | "unsure";
 export type Stance = "supports" | "contradicts";
 export type Bearing = Stance | "neutral";
 

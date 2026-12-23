@@ -1,5 +1,5 @@
 import type {
-  AuditStatement, Bearing, Evidence, EvidenceId, Framing, FramingId, Hypothesis, Insight, Mechanism, Witness,
+  AuditStatement, Bearing, Evidence, EvidenceId, Framing, FramingId, Hypothesis, Insight, InsightId, Mechanism, Witness,
 } from "../types";
 
 /**
@@ -265,6 +265,7 @@ export const mechanismLabel: Record<Mechanism, string> = {
   taken: "was taken out of the briefcase on the train",
   swapped: "was swapped for a blank on the train",
   courier: "was made to vanish by the courier",
+  mislaid: "is still on the train, in the wrong place",
   "never-aboard": "was never on the train",
   unsure: "met some other fate",
 };
@@ -277,24 +278,24 @@ export const starterHypotheses: Hypothesis[] = [
 
 /** How each fact bears on each kind of theory, with the reason a careful editor would give. */
 export const bearings: Record<EvidenceId, Record<Exclude<Mechanism, "unsure">, Bearing>> = {
-  lisle: { taken: "supports", swapped: "supports", courier: "neutral", "never-aboard": "neutral" },
-  sighting: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral" },
-  slide: { taken: "neutral", swapped: "contradicts", courier: "neutral", "never-aboard": "supports" },
-  blackout: { taken: "neutral", swapped: "contradicts", courier: "neutral", "never-aboard": "neutral" },
-  clicks: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral" },
-  briefcase: { taken: "contradicts", swapped: "contradicts", courier: "supports", "never-aboard": "neutral" },
-  "music-case": { taken: "contradicts", swapped: "contradicts", courier: "neutral", "never-aboard": "neutral" },
-  envelope: { taken: "contradicts", swapped: "contradicts", courier: "neutral", "never-aboard": "supports" },
-  manifest: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports" },
-  door: { taken: "contradicts", swapped: "contradicts", courier: "supports", "never-aboard": "neutral" },
-  marlow: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral" },
-  register: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral" },
-  acrostic: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports" },
-  stamp: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports" },
-  rule12: { taken: "contradicts", swapped: "contradicts", courier: "neutral", "never-aboard": "supports" },
-  clerk: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral" },
-  repeat: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports" },
-  splinter: { taken: "neutral", swapped: "contradicts", courier: "neutral", "never-aboard": "supports" },
+  lisle: { taken: "supports", swapped: "supports", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  sighting: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  slide: { taken: "neutral", swapped: "contradicts", courier: "neutral", "never-aboard": "supports", mislaid: "neutral" },
+  blackout: { taken: "neutral", swapped: "contradicts", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  clicks: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  briefcase: { taken: "contradicts", swapped: "contradicts", courier: "supports", "never-aboard": "neutral", mislaid: "neutral" },
+  "music-case": { taken: "contradicts", swapped: "contradicts", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  envelope: { taken: "contradicts", swapped: "contradicts", courier: "neutral", "never-aboard": "supports", mislaid: "neutral" },
+  manifest: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports", mislaid: "contradicts" },
+  door: { taken: "contradicts", swapped: "contradicts", courier: "supports", "never-aboard": "neutral", mislaid: "neutral" },
+  marlow: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  register: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  acrostic: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports", mislaid: "contradicts" },
+  stamp: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports", mislaid: "contradicts" },
+  rule12: { taken: "contradicts", swapped: "contradicts", courier: "neutral", "never-aboard": "supports", mislaid: "neutral" },
+  clerk: { taken: "neutral", swapped: "neutral", courier: "neutral", "never-aboard": "neutral", mislaid: "neutral" },
+  repeat: { taken: "contradicts", swapped: "contradicts", courier: "contradicts", "never-aboard": "supports", mislaid: "contradicts" },
+  splinter: { taken: "neutral", swapped: "contradicts", courier: "neutral", "never-aboard": "supports", mislaid: "neutral" },
 };
 
 /** Said when a link does not hold. Never says what the answer is. */
@@ -343,12 +344,18 @@ export const audit: AuditStatement[] = [
 
 /** Replies from the news desk when a story will not stand up. */
 export const rebuttals: { needs: EvidenceId; mechanisms: Mechanism[]; text: string }[] = [
-  { needs: "stamp", mechanisms: ["taken", "swapped", "courier"], text: "CLOCK STAMP SAYS SEALED 0005 STOP TRAIN LEFT 2350 STOP EXPLAIN THAT AND I WILL PRINT IT STOP EDITOR" },
+  { needs: "stamp", mechanisms: ["taken", "swapped", "courier", "mislaid"], text: "CLOCK STAMP SAYS SEALED 0005 STOP TRAIN LEFT 2350 STOP EXPLAIN THAT AND I WILL PRINT IT STOP EDITOR" },
   { needs: "slide", mechanisms: ["swapped"], text: "IF THE BLANK WAS PLANTED IN THE TUNNEL HOW DID BELLHAVEN BENCH PAINT GET ON IT STOP EDITOR" },
   { needs: "door", mechanisms: ["taken", "swapped"], text: "BOLTED ROOM FROZEN WINDOW STOP DID YOUR THIEF ARRIVE BY POST STOP EDITOR" },
   { needs: "briefcase", mechanisms: ["taken", "swapped"], text: "NO SCRATCH ON THE LOCK STOP KEY ROUND COURIERS NECK STOP HOW STOP EDITOR" },
   { needs: "envelope", mechanisms: ["courier"], text: "A LIAR WOULD HAVE BROUGHT A BETTER STORY THAN A BLANK FORM STOP WHAT IS THAT FORM STOP EDITOR" },
 ];
+/** What a player may claim. The last two only occur to people who have questioned the theft. */
+export const theftMechanisms: Mechanism[] = ["taken", "swapped", "courier", "unsure"];
+export const openMechanisms: Mechanism[] = ["never-aboard", "mislaid"];
+
+export const REFRAME_AFTER = 5;
+
 export const genericRebuttal = "WHICH OF THESE FACTS WOULD STAND UP IN PRINT STOP NOT PAYING FOR A HUNCH STOP EDITOR";
 export const unsureRebuttal = "SOME OTHER FATE IS NOT A HEADLINE STOP WHAT BECAME OF IT STOP EDITOR";
 export const notReframedReply = "YOUR STORY ANSWERS A QUESTION YOU HAVE NOT ASKED STOP LOOK AT THE TOP OF YOUR BOARD STOP EDITOR";
@@ -373,4 +380,114 @@ export const heldTelegram = [
   "SIGNAL REPEATS EVERY NIGHT STOP",
   "EVERYONE HERE CERTAIN OF THE CAUSE STOP",
   "PLEASE SEND SOMEONE WHO IS NOT STOP",
+];
+
+/* ---------- things that can be examined ---------- */
+
+export interface Spot {
+  id: string;
+  /** What you are choosing to look at. Never what you will find. */
+  label: string;
+  note: string;
+  /** Centre and radius on the 800 by 480 drawing. */
+  at: [number, number, number];
+  sound?: "latch" | "thud" | "click";
+  gives?: EvidenceId;
+}
+export type ObjectId = "briefcase" | "envelope" | "door" | "music-case" | "manifest" | "rule12" | "register";
+export interface CaseObject {
+  id: ObjectId;
+  title: string;
+  place: "compartment" | "corridor" | "mailvan";
+  spots: Spot[];
+}
+
+export const objects: Record<ObjectId, CaseObject> = {
+  briefcase: {
+    id: "briefcase", title: "The briefcase", place: "compartment",
+    spots: [
+      { id: "lock", label: "The lock", note: "Brass, and only one of it. Not a scratch near the keyhole.", at: [400, 236, 60] },
+      { id: "chain", label: "The key", note: "It hangs on a chain round the courier’s neck. He has not taken it off since Bellhaven, including for soup.", at: [610, 330, 70] },
+      { id: "clasp", label: "The clasp", note: "New leather, stiff hinge. It opens with one heavy clunk.", at: [250, 170, 70], sound: "thud" },
+    ],
+  },
+  envelope: {
+    id: "envelope", title: "The envelope left behind", place: "compartment",
+    spots: [
+      { id: "flap", label: "The flap", note: "Plain gum. Nobody has sealed it with anything.", at: [214, 130, 80] },
+      { id: "corner", label: "The corner", note: "A number, very small: 417-B.", at: [330, 312, 46] },
+      { id: "smear", label: "The mark on the back", note: "A smear of green, dry now.", at: [120, 276, 60] },
+      { id: "form", label: "The paper inside", note: "A printed form. RECEIVED the message numbered above. Signed, and then a line with nobody on it.", at: [600, 240, 110] },
+    ],
+  },
+  door: {
+    id: "door", title: "The compartment door", place: "compartment",
+    spots: [
+      { id: "bolt", label: "The bolt", note: "Shot home from inside until 00:40. It cannot be reached from the corridor.", at: [300, 216, 56] },
+      { id: "keyhole", label: "The keyhole", note: "The conductor’s pass key turns this. It does nothing to the bolt.", at: [300, 300, 46] },
+      { id: "frost", label: "The window", note: "Frozen into its frame. The frost ferns run unbroken from corner to corner.", at: [610, 200, 130] },
+    ],
+  },
+  "music-case": {
+    id: "music-case", title: "A small black case", place: "corridor",
+    spots: [
+      { id: "label", label: "The label", note: "T. VARGA, AGED NINE. IF FOUND, PLEASE DO NOT PLAY.", at: [400, 330, 80] },
+      { id: "latches", label: "The latches", note: "Two of them, on springs. Click. Click.", at: [270, 250, 60], sound: "latch" },
+      { id: "inside", label: "Inside", note: "A clarinet. Also half a cheese sandwich, which has not gone hard yet.", at: [400, 130, 100] },
+    ],
+  },
+  manifest: {
+    id: "manifest", title: "Delivery manifest", place: "mailvan",
+    spots: [
+      { id: "heading", label: "The heading", note: "Train No. 9. Departed Bellhaven 23:50.", at: [400, 78, 90] },
+      { id: "others", label: "Items 415 and 416", note: "Sealed, 12 grams. Sealed, 11 grams. Both initialled B.T. in the “loaded” column.", at: [400, 232, 60] },
+      { id: "line417", label: "Item 417", note: "The seal column is blank. Four grams. Nobody has initialled it.", at: [430, 330, 60] },
+    ],
+  },
+  rule12: {
+    id: "rule12", title: "A notice nobody reads", place: "mailvan",
+    spots: [
+      { id: "rule", label: "Rule 12", note: evidence.rule12.text, at: [400, 220, 120] },
+      { id: "footnote", label: "The pencil underneath", note: "“New couriers: this means you.”", at: [400, 408, 60] },
+    ],
+  },
+  register: {
+    id: "register", title: "Telegraph register, page 31", place: "mailvan",
+    spots: [
+      { id: "stamp", label: "The smudged stamp beside line 417", note: evidence.stamp.text, at: [690, 402, 60], gives: "stamp" },
+    ],
+  },
+};
+
+export interface WireRequest { id: string; ask: string; needs?: EvidenceId[]; gives: EvidenceId; reply: string }
+export const wires: WireRequest[] = [
+  { id: "wire-clerk", ask: "Did the courier collect telegram 417?", gives: "clerk", reply: evidence.clerk.text },
+  { id: "wire-register", ask: "Please send a picture of the register page", needs: ["manifest"], gives: "register", reply: "PICTURE FOLLOWS STOP PLEASE DO NOT TAP THE MACHINE STOP" },
+  { id: "wire-repeat", ask: "Why was 417 sealed at five past midnight?", needs: ["stamp"], gives: "repeat", reply: evidence.repeat.text },
+];
+
+/** Loose ends, shown on the board until something explains them. */
+export const looseEnds: { when: EvidenceId; until: InsightId[] | EvidenceId[]; text: string }[] = [
+  { when: "clicks", until: ["two-latches"], text: "What clicked twice in the dark?" },
+  { when: "envelope", until: ["b-envelope"], text: "What is 417-B for?" },
+  { when: "slide", until: ["same-paint"], text: "Where does green paint go when it is wet?" },
+  { when: "manifest", until: ["four-grams", "held-blank", "clock"], text: "Why is line 417 half empty?" },
+  { when: "register", until: ["stamp"], text: "What does that smudged stamp say?" },
+  { when: "register", until: ["acrostic"], text: "Why are some letters violet?" },
+  { when: "stamp", until: ["clock"], text: "Where was the train at five past midnight?" },
+  { when: "acrostic", until: [], text: "Who wrote in the register, if not the clerk?" },
+];
+
+/** The editor, asked for help. First one that applies is sent. */
+export const hints: { unless: EvidenceId[] | InsightId[]; needs?: EvidenceId[]; text: string }[] = [
+  { unless: ["envelope"], text: "START WITH WHAT IS IN FRONT OF YOU STOP COMPARTMENT FOUR STOP EDITOR" },
+  { unless: ["sighting", "clicks", "marlow"], text: "TALK TO PEOPLE STOP THEN DOUBT THEM POLITELY STOP EDITOR" },
+  { unless: ["slide"], needs: ["sighting"], text: "PORTER SAW MORE THAN HE SAID STOP ASK A DULLER QUESTION STOP EDITOR" },
+  { unless: ["music-case"], needs: ["clicks"], text: "SOMETHING CLICKED TWICE STOP HAVE YOU LOOKED DOWN IN THE CORRIDOR STOP EDITOR" },
+  { unless: ["rule12"], text: "THE MAIL VAN HAS A NOTICE NOBODY READS STOP BE SOMEBODY STOP EDITOR" },
+  { unless: ["register"], text: "YOU HAVE A TELEGRAPH KEY AND A CLERK AT THE OTHER END STOP USE BOTH STOP EDITOR" },
+  { unless: ["stamp"], needs: ["register"], text: "THAT REGISTER PAGE HAS A SMUDGE STOP I PAY YOU TO LOOK AT SMUDGES STOP EDITOR" },
+  { unless: ["clock"], needs: ["stamp", "manifest"], text: "LAY THE STAMP BESIDE THE MANIFEST STOP READ BOTH TIMES ALOUD STOP EDITOR" },
+  { unless: ["b-envelope"], needs: ["rule12", "envelope"], text: "LAY THE NOTICE BESIDE THE ENVELOPE STOP EDITOR" },
+  { unless: [], text: "EVERYONE HAS AN ANSWER STOP HAS ANYONE CHECKED THE QUESTION STOP EDITOR" },
 ];

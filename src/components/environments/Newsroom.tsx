@@ -26,6 +26,7 @@ import { audio } from "@/lib/audio-engine";
 import { useProgress } from "@/store/progress";
 import { useSound } from "@/store/sound";
 import { useUi } from "@/store/ui";
+import { PlaceIndex } from "./PlaceIndex";
 import { SceneFrame } from "./SceneFrame";
 
 type Open = "telegram" | "newspaper" | "letter" | "basket" | "clock" | "sound" | "phone";
@@ -174,14 +175,7 @@ export function Newsroom() {
         {!lamp && <path d="M0 0H1600V900H0Z" fill={C.midnight} opacity=".5" className="pointer-events-none" />}
       </SceneFrame>
 
-      <nav aria-label="Everything in the newsroom" className="hidden bg-paper px-5 pt-6 pb-24 [@media(max-aspect-ratio:11/10)]:block">
-        <p className="mb-4 font-title text-2xl leading-tight">{name ? `Good morning, ${name}.` : "Good morning."} <span className="font-hand text-xl">Slide the picture to look around, or just say what you want.</span></p>
-        <ul className="grid grid-cols-2 gap-x-5">
-          {index.map((i) => (
-            <li key={i.label}><button type="button" className="min-h-12 w-full border-b-2 border-ink/25 py-2 text-left font-title text-lg active:text-brick" onClick={(e) => { audio.effect("click"); i.act(e.currentTarget); }}>{i.label}</button></li>
-          ))}
-        </ul>
-      </nav>
+      <PlaceIndex title={name ? `Good morning, ${name}.` : "Good morning."} hint="Slide the picture to look around, or just say what you want." items={index} />
 
       <Sheet open={open === "telegram"} onClose={close} title="The telegram" hideTitle width={680}>
         <Telegram lines={lead.lines} from={lead.from} to={name || "the reporter on duty"} stamp={lead.stamp} />

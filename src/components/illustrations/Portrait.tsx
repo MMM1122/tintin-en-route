@@ -246,3 +246,39 @@ export function Portrait({ id, className, decorative = false }: { id: CharacterI
     </svg>
   );
 }
+
+/** The same drawing without its frame, for standing people in a scene. */
+export function Bust({ id }: { id: CharacterId }) {
+  const { draw: Draw } = art[id];
+  return <Ink w={3}><Draw /></Ink>;
+}
+
+const clothes: Partial<Record<CharacterId, { coat: string; legs: string; long?: boolean; w?: [number, number] }>> = {
+  finch: { coat: C.forest, legs: C.slate, long: true, w: [70, 186] },
+  marlow: { coat: C.brick, legs: C.ink, w: [22, 220] },
+  brandt: { coat: C.ink, legs: C.midnight, w: [40, 202] },
+  tack: { coat: C.forest, legs: C.umber, w: [60, 184] },
+  varga: { coat: C.umber, legs: C.brick, long: true, w: [6, 236] },
+  lisle: { coat: C.slate, legs: C.slate, w: [50, 192] },
+  postmaster: { coat: C.violet, legs: C.midnight, long: true, w: [22, 218] },
+};
+
+/** A standing figure, 240 wide and about 560 tall, feet at y = 560. */
+export function Figure({ id }: { id: CharacterId }) {
+  const k = clothes[id] ?? { coat: C.slate, legs: C.ink };
+  const [l, r] = k.w ?? [40, 200];
+  const hem = k.long ? 470 : 380;
+  const mid = (l + r) / 2;
+  return (
+    <g>
+      <Ink w={3}>
+        <path d={`M${mid - 44} ${hem - 30}V540H${mid - 6}V${hem - 30}ZM${mid + 6} ${hem - 30}V540H${mid + 44}V${hem - 30}Z`} fill={k.legs} />
+        <path d={`M${mid - 48} 540h44v20h-60c0-12 6-18 16-20ZM${mid + 4} 540h44c10 2 16 8 16 20h-60Z`} fill={C.umber} />
+        <path d={`M${l} 268C${l - 2} 320 ${l + 4} ${hem - 30} ${l + 10} ${hem}H${r - 10}C${r - 4} ${hem - 30} ${r + 2} 320 ${r} 268Z`} fill={k.coat} />
+        <Shade d={`M${r - 34} 268H${r}C${r + 2} 320 ${r - 4} ${hem - 30} ${r - 10} ${hem}H${r - 44}Z`} />
+        <path d={`M${mid} 276V${hem}`} />
+      </Ink>
+      <Bust id={id} />
+    </g>
+  );
+}

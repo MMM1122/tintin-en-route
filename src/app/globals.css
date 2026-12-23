@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@import "../styles/scene.css";
-@import "../styles/paper.css";
-@import "../styles/opening.css";
+@import "../styles/scene.css" layer(components);
+@import "../styles/paper.css" layer(components);
+@import "../styles/opening.css" layer(components);
 
 @theme {
   --color-paper: #f4e9d2;
@@ -19,6 +19,7 @@
   --font-hand: var(--f-hand), "Segoe Print", "Bradley Hand", cursive;
 }
 
+@layer base {
 :root {
   color-scheme: light;
   --hud: 56px;
@@ -73,6 +74,7 @@ button:disabled {
 :focus-visible {
   outline: 3px solid var(--color-brick);
   outline-offset: 3px;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
