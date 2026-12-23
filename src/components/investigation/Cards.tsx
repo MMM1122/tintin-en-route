@@ -61,7 +61,7 @@ export function EvidenceCardFace({ id, selected, threads = 0 }: { id: EvidenceId
 }
 
 const Tally = ({ n, stance }: { n: number; stance: Stance }) => (
-  <span className={`flex items-center gap-1.5 ${n ? "" : "opacity-50"}`}>
+  <span className={`flex items-center gap-1.5 ${n ? "" : "opacity-80"}`}>
     <svg viewBox="0 0 26 14" className="h-3.5 w-6" aria-hidden="true"><path d="M2 7H24" stroke={stance === "supports" ? C.brick : C.ink} strokeWidth="4" strokeDasharray={stance === "supports" ? undefined : "6 4"} /></svg>
     <b>{n}</b> {stance === "supports" ? "for" : "against"}
   </span>

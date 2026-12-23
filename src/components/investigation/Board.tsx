@@ -188,7 +188,7 @@ export function Board({ onSolved }: { onSolved: () => void }) {
             const threads = c.links.filter((l) => l.evidence === id).length;
             return (
               <li key={id} className="lg:contents">
-                <button type="button" data-card={id} aria-pressed={picked.includes(id)} aria-label={`${evidence[id].title}. ${evidence[id].card}`}
+                <button type="button" data-card={id} aria-pressed={picked.includes(id)}
                   onPointerDown={(e) => down(e, id)} onPointerMove={during} onPointerUp={up} onPointerCancel={up} onKeyDown={(e) => nudge(e, id)}
                   onClick={(e) => { if (e.currentTarget.dataset.dragged) { delete e.currentTarget.dataset.dragged; return; } pick(id); }}
                   className="relative lg:absolute lg:top-(--y) lg:left-(--x) z-[3] block w-full touch-manipulation hover:z-10 focus-visible:z-10 lg:w-[12.4%] lg:min-w-[132px] lg:cursor-grab lg:active:cursor-grabbing"

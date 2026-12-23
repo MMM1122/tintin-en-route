@@ -41,7 +41,7 @@ export function FrequencyPuzzle() {
   return (
     <div>
       <p className="text-lg">{P.intro}</p>
-      <div className="mt-4 border-[2.5px] border-ink bg-[#fffdf5] p-4 leading-[1.9]" aria-label="The list. Solved letters in red, unsolved in grey">
+      <div className="mt-4 border-[2.5px] border-ink bg-[#fffdf5] p-4 leading-[1.9]" role="group" aria-label="The list. Solved letters in red, unsolved in grey">
         {cipherText.split(" ").map((w, i) => <span key={i} className="mr-[.7em] inline-block whitespace-nowrap">{[...w].map((c, k) => <span key={k} className={`inline-block w-[.82em] text-center ${map[c] ? "font-title text-xl text-brick" : "font-type text-xl text-[#54687a]"} ${c === picked ? "bg-mustard" : ""}`}>{map[c] ?? c}</span>)}</span>)}
       </div>
 

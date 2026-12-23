@@ -95,7 +95,7 @@ export function Atlas() {
         )}
       >
         <AtlasSheet />
-        <Hotspot secret sound={null} label={perhaps ? "The Republic of Perhaps" : "An empty stretch of sea"} box={[510, 150, 160, 176]} onActivate={lookAtNothing}>
+        <Hotspot secret sound={null} label={perhaps ? "The Republic of Perhaps" : "An empty stretch of sea, marked nothing here"} box={[510, 150, 160, 176]} onActivate={lookAtNothing}>
           {perhaps ? <RepublicOfPerhaps /> : <text x="590" y="252" textAnchor="middle" fontFamily="var(--font-hand)" fontSize="19" fill={C.ink} opacity=".34">nothing here</text>}
         </Hotspot>
         {complete && (

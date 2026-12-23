@@ -54,7 +54,7 @@ export function Cabinet() {
           <path d="M1390 176H1560" strokeWidth="9" /><path d="M1440 176c-30 60-50 250-54 420h172c0-170-20-360-50-420q-34 34-68 0Z" fill={C.mustard} /><path d="M1474 200V596M1440 176l34 60 34-60M1410 420h44M1494 420h44" fill="none" /><Hatch d="M1520 220C1540 330 1556 470 1558 596H1520Z" o={0.4} /><path d="M1410 150c0-40 128-40 128 0l34 16H1376Z" fill={C.walnut} />
         </Ink>
         {caseFiles.map((f, i) => (
-          <Hotspot key={f.id} label={`Case ${f.number}: ${f.title}${f.href ? "" : ". Not open yet"}`} tag={f.href ? f.question : "Future expedition"} box={[spots[i][0], spots[i][1] + 26, 460, 218]} still sound="drawer" onActivate={() => setOpen(f)}>
+          <Hotspot key={f.id} label={`Case ${f.number} ${f.title}${f.href ? "" : ". Not open yet"}`} tag={f.href ? f.question : "Future expedition"} box={[spots[i][0], spots[i][1] + 26, 460, 218]} still sound="drawer" onActivate={() => setOpen(f)}>
             <Drawer file={f} x={spots[i][0]} y={spots[i][1]} state={state(f.id)} />
           </Hotspot>
         ))}

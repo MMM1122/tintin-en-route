@@ -79,6 +79,10 @@ button:disabled {
   outline: 3px solid var(--color-brick);
   outline-offset: 3px;
 }
+/* A heading only takes the focus when a sheet opens, so that reading starts there. */
+h2[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

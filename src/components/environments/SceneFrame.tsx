@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Holds one illustrated place. On wide screens it fills the window; on tall screens it becomes a
@@ -11,6 +11,7 @@ export function SceneFrame({ label, children, overlay, focus = 0.5, className = 
 }) {
   const frame = useRef<HTMLDivElement>(null);
   const pan = useRef<HTMLDivElement>(null);
+  const [slides, setSlides] = useState(false);
 
   useEffect(() => {
     const el = frame.current;
@@ -31,9 +32,18 @@ export function SceneFrame({ label, children, overlay, focus = 0.5, className = 
     if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth * focus - el.clientWidth / 2;
   }, [focus]);
 
+  // A picture that slides must also slide for the keyboard: focus it and use the arrow keys.
+  useEffect(() => {
+    const el = pan.current;
+    if (!el) return;
+    const watcher = new ResizeObserver(() => setSlides(el.scrollWidth > el.clientWidth));
+    watcher.observe(el);
+    return () => watcher.disconnect();
+  }, []);
+
   return (
     <div ref={frame} className={`scene-frame grain ${className}`}>
-      <div ref={pan} className="scene-pan" tabIndex={-1}>
+      <div ref={pan} className="scene-pan" {...(slides ? { tabIndex: 0, role: "group", "aria-label": "The picture. Slide it with the arrow keys" } : {})}>
         <svg className="scene-svg" viewBox={viewBox} preserveAspectRatio="xMidYMid slice" role="group" aria-label={label}>
           {children}
         </svg>

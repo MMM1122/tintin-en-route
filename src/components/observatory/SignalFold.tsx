@@ -59,11 +59,12 @@ export function SignalFold() {
         <figcaption className="flex flex-wrap justify-between gap-x-6 border-t-2 border-ink/25 px-3 py-1 text-base"><span>Strips of {period.toFixed(2)} seconds, stacked. The thick line is their average.</span><b>{Math.round(score * 100)}% agreement</b></figcaption>
       </figure>
       <label className="mt-4 block font-bold">Cut every {period.toFixed(2)} seconds<input type="range" min={MIN} max={MAX} step={0.05} value={period} aria-valuetext={`${period.toFixed(2)} seconds, ${Math.round(score * 100)} percent agreement`} onChange={(e) => cut(Number(e.target.value))} /></label>
-      <svg viewBox={`0 -6 ${W} 126`} className="mt-1 block w-full" role="img" aria-label="Every length tried so far, and how well the strips agreed">
+      <p className="mt-2 text-sm" aria-hidden="true">Agreement, for each length tried</p>
+      <svg viewBox={`0 -6 ${W} 106`} className="block w-full overflow-visible" role="img" aria-label="Every length tried so far, and how well the strips agreed">
         <path d={`M0 96H${W}`} stroke={C.ink} strokeWidth="2" />
-        {Object.entries(tried).map(([p, s]) => <circle key={p} cx={r2(x(Number(p)))} cy={r2(y(s))} r="4.500" fill={C.brick}><title>{`${p} s: ${Math.round(s * 100)}%`}</title></circle>)}
-        <g fontFamily="var(--font-sans)" fontSize="15" fill={C.ink}>{[2, 4, 6, 8, 10].map((n) => <text key={n} x={x(n)} y="115" textAnchor={n === 2 ? "start" : n === 10 ? "end" : "middle"}>{n} s</text>)}<text x="0" y="8">agreement, for each length tried</text></g>
+        {Object.entries(tried).map(([p, s]) => <circle key={p} cx={r2(x(Number(p)))} cy={r2(y(s))} r="5.500" fill={C.brick}><title>{`${p} s: ${Math.round(s * 100)}%`}</title></circle>)}
       </svg>
+      <div className="flex justify-between text-sm" aria-hidden="true">{[2, 4, 6, 8, 10].map((n) => <span key={n}>{n} s</span>)}</div>
       <div className="mt-3 flex min-h-14 flex-wrap items-center gap-4" aria-live="polite">
         {known ? <p className="font-hand text-2xl leading-tight">Every {SIGNAL.period} seconds. Whatever is up there, it keeps time.</p>
           : agree ? <><button type="button" className="btn" onClick={() => { audio.motif("clue"); update({ period: true }, "period"); }}>That is its beat</button><p className="font-hand text-2xl leading-tight">The strips fall into step.</p></>

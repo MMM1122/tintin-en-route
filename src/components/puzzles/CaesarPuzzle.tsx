@@ -82,7 +82,8 @@ export function CaesarPuzzle() {
       <div>
         <p className="text-lg">{P.intro}</p>
         <div className="mt-4 border-[2.5px] border-ink bg-[#fffdf5] p-5 shadow-[5px_6px_0_rgb(23_38_56/.3)]" style={{ rotate: "-.6deg" }}>
-          <p className="flex flex-wrap gap-x-5 gap-y-3" aria-label={`The letter, as sent: ${cipherText}`}>
+          <p className="sr-only">The letter, as sent: {cipherText}</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-3" aria-hidden="true">
             {cipherText.split(" ").map((w, i) => (
               <span key={i} className="flex">{[...w].map((c, k) => (
                 <button key={k} type="button" tabIndex={-1} aria-hidden="true" onClick={() => { audio.effect("click"); setLetter(c); }} className={`w-[1.15em] text-center font-type text-[1.35rem] leading-tight ${c === letter ? "bg-mustard" : "hover:bg-straw"}`}>{c}<span className="block font-title text-[1.15rem] text-brick">{caesar(c, -shift)}</span></button>

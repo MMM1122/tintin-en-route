@@ -89,7 +89,7 @@ export function Machine() {
   return (
     <div>
       <p className="max-w-[70ch] text-lg leading-snug">Professor Finch built it in one night and has lost the plan. She knows it makes tea. Poke it until you can tell her what is connected to what.</p>
-      <div className="mt-5 grid items-start gap-7 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-7 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div>
           <svg viewBox="30 0 680 460" className="block w-full border-[2.5px] border-ink bg-[#D7DFD0]" role="img" aria-label={parts.map((p) => `${p.name} ${out[p.id] ? p.on : p.off}`).join(". ")}><MachineArt c={c} out={out} wedge={wedge} /></svg>
           <div className="mt-4 flex flex-wrap gap-2.5" role="group" aria-label="Controls">
@@ -103,7 +103,7 @@ export function Machine() {
         </div>
         <div className="border-[2.5px] border-ink bg-[#fffdf5] p-3">
           <p className="font-title text-xl">What you did, and what it did</p>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Table of what you did and what it did">
             <table className="mt-2 w-full text-sm leading-tight">
               <thead><tr className="border-b-2 border-ink align-bottom">{[...controls, { id: "w", name: "Wedge" }, ...parts].map((k, i) => <th key={k.id} scope="col" className={`px-1 pb-1 font-bold ${i === 5 ? "border-l-2 border-ink" : ""}`}>{k.name.replace(" lamp", "")}</th>)}</tr></thead>
               <tbody>

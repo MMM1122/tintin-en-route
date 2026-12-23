@@ -91,14 +91,14 @@ export function SecretMap() {
       {/* somebody has already been here */}
       <Ink w={3}><g className="a-bob" style={{ ["--t" as string]: "5s" }}><path d="M232 640H392C382 684 356 700 312 700S242 682 232 640Z" fill={C.brick} /><path d="M240 658H384" stroke={C.ivory} strokeWidth="5" /><path d="M356 636 414 700M414 700l16 8-6 10-16-8Z" fill={C.oak} strokeWidth="5" /></g></Ink>
       <g className="a-bob" style={{ ["--t" as string]: "5s" }}><g transform="translate(244 548) scale(.72)"><Pip pose="alert" wag /></g><path d="M236 640H388" stroke={C.ink} strokeWidth="7" strokeLinecap="round" /></g>
-      <Gulls at={[[300, 210], [352, 244], [900, 120], [892, 742], [250, 420]]} s={0.9} />
+      <Gulls at={[[330, 128], [372, 160], [900, 120], [892, 742], [250, 420]]} s={0.9} />
       <Compass />
     </>
   );
 }
 
 const Compass = () => (
-  <g transform="translate(176 182)"><Ink w={2.6}>
+  <g transform="translate(176 232)"><Ink w={2.6}>
     <circle r="66" fill={C.ivory} /><circle r="54" fill="none" strokeWidth="1.600" /><path d="M0-86 12-12 86 0 12 12 0 86-12 12-86 0-12-12Z" fill={C.brick} /><path d="M0-86 12-12 0 0ZM86 0 12 12 0 0ZM0 86-12 12 0 0ZM-86 0-12-12 0 0Z" fill={C.paper} /></Ink>
     <text y="-100" textAnchor="middle" fontFamily="var(--font-title)" fontSize="30" fill={C.ink}>?</text></g>
 );

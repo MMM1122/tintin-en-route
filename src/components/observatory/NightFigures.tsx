@@ -133,7 +133,7 @@ function Message({ done = false }: { done?: boolean }) {
       <div className="mt-3 flex flex-wrap gap-3"><button type="button" className="btn btn-plain btn-small" onClick={listen}>Hear the pulses</button><button type="button" className="btn btn-plain btn-small" onClick={() => { audio.stopMorse(); setAt(-1); }}>Stop</button></div>
       {!done && (
         <form className="mt-5" onSubmit={(e) => { e.preventDefault(); check(); }}>
-          <p className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-base" aria-label="The alphabet, numbered">{[...ALPHABET].map((l, i) => <span key={l} className="whitespace-nowrap">{i + 1}<b className="ml-1 font-title font-normal">{l}</b></span>)}</p>
+          <p className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-base" role="group" aria-label="The alphabet, numbered">{[...ALPHABET].map((l, i) => <span key={l} className="whitespace-nowrap">{i + 1}<b className="ml-1 font-title font-normal">{l}</b></span>)}</p>
           <label className="font-bold" htmlFor="pulse-answer">What does it say?</label>
           <div className="mt-1.5 flex max-w-xl gap-3"><input id="pulse-answer" className="field font-type !text-xl uppercase" autoComplete="off" value={guess} onChange={(e) => { setGuess(e.target.value); setWrong(false); }} /><button type="submit" className="btn shrink-0">Write it down</button></div>
           <p className="mt-2 min-h-7" aria-live="polite">{wrong ? "Not quite. The strokes come in bundles of five. The first group is nineteen." : ""}</p>

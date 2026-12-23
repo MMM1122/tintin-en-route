@@ -94,7 +94,7 @@ function TrainNav({ view, found, onGo, solved, onEnding }: { view: View; found: 
             <li key={c.id}>
               <button type="button" aria-current={here ? "location" : undefined} onClick={() => onGo(c.id)}
                 className={`relative flex min-h-13 items-center gap-2 border-[2.5px] border-ink px-3 pt-1.5 pb-2.5 text-left text-[.95rem] leading-tight font-bold shadow-[0_3px_0_var(--color-midnight)] max-sm:max-w-[25vw] max-sm:px-2 max-sm:text-sm sm:px-4 sm:text-base ${here ? "bg-mustard text-ink" : board ? "bg-brick text-ivory hover:bg-[#a53f31]" : "bg-ivory text-ink hover:bg-straw"}`}>
-                {c.name}{board && <span className="border-2 border-ink bg-ivory px-1.5 font-type text-base leading-tight text-ink" aria-label={`${found} facts`}>{found}</span>}
+                {c.name}{board && <span className="border-2 border-ink bg-ivory px-1.5 font-type text-base leading-tight text-ink">{found}<span className="sr-only"> facts</span></span>}
                 <i aria-hidden="true" className="absolute -bottom-1.5 left-3 h-3 w-3 rounded-full border-2 border-midnight bg-ink sm:left-4" /><i aria-hidden="true" className="absolute right-3 -bottom-1.5 h-3 w-3 rounded-full border-2 border-midnight bg-ink sm:right-4" />
               </button>
             </li>

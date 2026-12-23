@@ -80,7 +80,7 @@ export function MorsePuzzle() {
         {/* paper tape */}
         <div className="mt-4 border-y-[2.5px] border-ink bg-[#fffdf5] px-3 py-3" aria-live="off">
           {heard < 0 ? <p className="font-hand text-lg opacity-80">The tape is blank until you listen.</p> : (
-            <p className="flex flex-wrap items-center gap-x-8 gap-y-3" aria-label="The signal on paper tape">
+            <p className="flex flex-wrap items-center gap-x-8 gap-y-3" role="group" aria-label="The signal on paper tape">
               {letters.map((word, w) => {
                 const before = letters.slice(0, w).reduce((n, x) => n + x.length, 0);
                 return <span key={w} className="flex flex-wrap gap-x-5 gap-y-2">{word.map((code, i) => <span key={i} className={before + i <= heard ? "" : "opacity-0"}>{asText ? <span className="font-type text-2xl tracking-widest">{code}</span> : <Marks code={code} className="h-4" />}</span>)}</span>;

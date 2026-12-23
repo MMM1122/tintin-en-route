@@ -42,7 +42,7 @@ export function Hotspot({
   return (
     <g className="hot" role={role} tabIndex={0} aria-label={label} onClick={act} onKeyDown={onKeyDown} data-still={still || secret || undefined}>
       <rect x={x} y={y} width={w} height={h} fill="transparent" />
-      <g className="hot-body">{children}</g>
+      <g className="hot-body" aria-hidden="true">{children}</g>
       <g className="hot-ring" fill="none">
         <rect x={x - 5} y={y - 5} width={w + 10} height={h + 10} stroke={C.ivory} strokeWidth="9" />
         <rect x={x - 5} y={y - 5} width={w + 10} height={h + 10} stroke={C.brick} strokeWidth="4.5" strokeDasharray="16 9" />
