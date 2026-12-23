@@ -1,0 +1,154 @@
+/* Illustrated scenes. */
+
+.scene-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-midnight);
+  height: 100dvh;
+}
+.scene-pan {
+  height: 100%;
+  overflow: hidden;
+}
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.scene-svg text {
+  user-select: none;
+}
+
+/* On tall screens the picture becomes a panorama you can look along. */
+@media (max-aspect-ratio: 11/10) {
+  .scene-frame {
+    height: min(62dvh, 116vw);
+    min-height: 330px;
+    border-bottom: 3px solid var(--color-ink);
+  }
+  .scene-pan {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .scene-pan::-webkit-scrollbar {
+    display: none;
+  }
+  .scene-svg {
+    width: auto;
+    aspect-ratio: 16 / 9;
+    max-width: none;
+  }
+}
+
+/* Interactive objects drawn inside a scene. */
+.hot {
+  cursor: pointer;
+  outline: none;
+}
+.hot .hot-body {
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.hot:active .hot-body {
+  transform: translateY(2px) scale(0.985);
+}
+.hot .hot-tag {
+  opacity: 0;
+  transition: opacity 0.14s;
+  pointer-events: none;
+}
+.hot .hot-ring {
+  opacity: 0;
+  pointer-events: none;
+}
+.hot:focus-visible .hot-ring,
+.hot:focus-visible .hot-tag {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .hot:hover .hot-body {
+    transform: translateY(-5px);
+  }
+  .hot[data-still]:hover .hot-body {
+    transform: none;
+  }
+  .hot:hover .hot-tag {
+    opacity: 1;
+  }
+}
+
+.o-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.o-top {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.o-bottom {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+@keyframes wag { from { transform: rotate(-13deg); } to { transform: rotate(17deg); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 35% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-34px) translateX(7px); } }
+@keyframes flutter { 0%, 72%, 100% { transform: rotate(0); } 78% { transform: rotate(-4deg); } 85% { transform: rotate(2.5deg); } 92% { transform: rotate(-1.5deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 48% { opacity: 0.72; } 51% { opacity: 1; } 78% { opacity: 0.88; } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--drift, 120px)); } }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(3deg); } }
+
+.a-spin { animation: spin var(--t, 8s) linear infinite; }
+.a-sway { animation: sway var(--t, 5s) ease-in-out infinite; }
+.a-bob { animation: bob var(--t, 4s) ease-in-out infinite; }
+.a-breathe { animation: breathe var(--t, 3.4s) ease-in-out infinite; }
+.a-wag { animation: wag 0.24s ease-in-out infinite alternate; }
+.a-steam { animation: steam var(--t, 3.8s) ease-out infinite; }
+.a-flutter { animation: flutter var(--t, 7s) ease-in-out infinite; }
+.a-blink { animation: blink var(--t, 5.5s) linear infinite; }
+.a-flicker { animation: flicker var(--t, 5s) linear infinite; }
+
+/* Scenes stop moving when they are scrolled away or the tab is hidden. */
+.scene-idle * {
+  animation-play-state: paused !important;
+}
+
+/* Iris wipe between places. */
+@property --iris {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 150%;
+}
+.iris {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  --iris: 150%;
+  background: radial-gradient(circle at var(--ix, 50%) var(--iy, 50%), transparent calc(var(--iris) - 0.5%), var(--color-midnight) var(--iris));
+  transition: --iris 0.46s cubic-bezier(0.5, 0, 0.7, 0.4);
+  visibility: hidden;
+}
+.iris[data-state="closing"] { --iris: 0%; visibility: visible; pointer-events: auto; }
+.iris[data-state="opening"] { --iris: 150%; visibility: visible; transition-duration: 0.7s; transition-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
+
+.notice {
+  animation: notice-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes notice-in {
+  from { transform: translateX(60px) rotate(3deg); opacity: 0; }
+}
+
+.weather-fall { animation: fall var(--fall, 1s) linear infinite; }
+@keyframes fall { from { transform: translateY(0); } to { transform: translateY(220px); } }
+.passer { animation: passer 26s linear infinite; transform: translateX(860px); }
+@keyframes passer { 0%, 30% { transform: translateX(1170px); } 62%, 100% { transform: translateX(810px); } }
+.ringing { animation: shake 0.22s linear infinite; }
+.pip-walk { transition: transform 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
