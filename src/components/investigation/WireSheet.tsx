@@ -59,7 +59,7 @@ export function WireSheet({ open, onClose, onRegister }: { open: boolean; onClos
                   </div>
                 )}
               </Telegram>
-              {sent.picture && <button type="button" className="btn mt-5" onClick={onRegister}>Examine the page</button>}
+              {sent.picture && <button type="button" className="btn mt-5" onClick={() => { collect("register"); onRegister(); }}>Examine the page</button>}
             </div>
           ) : <p className="font-hand text-xl">The line hums. Somewhere at the far end of it, a clerk takes off her headphones.</p>}
         </div>
