@@ -19,7 +19,7 @@ export function Stamp({ destination, className, rotate = -8 }: { destination: De
       <g fill={ink} textAnchor="middle" opacity=".92">
         <text x="100" y="106" fontFamily="var(--font-title)" fontSize="20" textLength={word.length > 9 ? 138 : undefined} lengthAdjust="spacingAndGlyphs">{word}</text>
         <text x="100" y="126" fontFamily="var(--font-type)" fontSize="11.500">{date}</text>
-        <path d="M100 58l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z" />
+        <path transform="translate(25 16) scale(.75)" d="M100 58l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z" />
       </g>
     </svg>
   );

@@ -10,7 +10,7 @@ import { Hotspot } from "./Hotspot";
 
 /** The six marks, each drawn in a 40 by 40 box. */
 export const glyphs: Record<SymbolId, string> = {
-  key: "M14 12a8 8 0 1 0 0 .1M20 17 34 31M29 26l-5 5M34 31l-5 5",
+  key: "M21 13a8 8 0 1 0 0 .1M19 19 34 34M29 29l-5 5M34 34l-4 4",
   anchor: "M20 6a4 4 0 1 0 .1 0M20 14V34M12 19H28M6 24c1 9 8 11 14 11s13-2 14-11",
   wheel: "M20 5a15 15 0 1 0 .1 0M20 5V35M5 20H35M9.5 9.5l21 21M30.5 9.5l-21 21",
   wave: "M3 14c6-9 11-9 17 0s11 9 17 0M3 27c6-9 11-9 17 0s11 9 17 0",

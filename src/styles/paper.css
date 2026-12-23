@@ -181,3 +181,55 @@ input[type="range"]::-moz-range-thumb {
   background: var(--knob, var(--color-mustard));
   border: 2.5px solid var(--color-ink);
 }
+
+/* The journal. */
+.ruled {
+  line-height: 37px;
+  background-image: repeating-linear-gradient(transparent 0 35.5px, rgb(32 52 72 / 0.22) 35.5px 37px);
+  background-attachment: local;
+}
+.spread {
+  perspective: 4200px;
+}
+.spread > section {
+  animation: page-in 0.42s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (min-width: 1024px) {
+  .spread > section:last-of-type {
+    transform-origin: 0 50%;
+    animation: page-turn 0.55s cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+  .spread-back > section:last-of-type {
+    animation: page-in 0.42s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .spread-back > section:first-of-type {
+    transform-origin: 100% 50%;
+    animation: page-turn-back 0.55s cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+}
+@keyframes page-in { from { opacity: 0; } }
+@keyframes page-turn { from { transform: rotateY(-88deg); background: #e6d8b8; } to { transform: rotateY(0); } }
+@keyframes page-turn-back { from { transform: rotateY(88deg); background: #e6d8b8; } to { transform: rotateY(0); } }
+
+.print-only {
+  display: none;
+}
+@media print {
+  .print-only {
+    display: block;
+    color: black;
+    font-size: 11pt;
+  }
+  .print-only h1 {
+    font-size: 24pt;
+  }
+  .print-only h2 {
+    margin-top: 14pt;
+    font-size: 14pt;
+    break-after: avoid;
+  }
+  .print-only ul {
+    padding-left: 14pt;
+    list-style: disc;
+  }
+}

@@ -93,3 +93,9 @@ export function fileStory({ hypothesis, evidence, framing, found }: FilingInput)
 }
 
 export const lastFiling = (filings: Filing[]) => filings[filings.length - 1];
+
+/** Facts the player looked at closely that count against a theory they were holding. */
+export function contraryEvidence(hypotheses: Hypothesis[], considered: ReadonlySet<string>, inspected: readonly EvidenceId[]): EvidenceId[] {
+  const held = hypotheses.filter((h) => considered.has(h.id)).flatMap((h) => [h.mechanism, ...h.history.map((o) => o.mechanism)]);
+  return inspected.filter((e) => held.some((m) => bearingOf(e, m) === "contradicts"));
+}

@@ -165,3 +165,13 @@
 /* The picture-telegraph draws one line at a time. */
 .scan { animation: scan 2.6s steps(38) both; }
 @keyframes scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* The last map: ink spreading from each mark, and then everywhere. */
+.ink-bloom { animation: bloom 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.ink-flood { animation: bloom 3.2s 1.1s cubic-bezier(0.5, 0, 0.6, 1) both; }
+@keyframes bloom { from { transform: scale(0); } to { transform: scale(1); } }
+.unmapped-end > * { animation: fade-late 0.9s both; }
+.unmapped-end > :nth-child(1) { animation-delay: 3s; }
+.unmapped-end > :nth-child(2) { animation-delay: 4s; }
+.unmapped-end > :nth-child(3) { animation-delay: 5.2s; }
+.unmapped-end > :nth-child(n + 4) { animation-delay: 6.4s; }

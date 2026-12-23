@@ -6,7 +6,7 @@ import { KitDefs } from "@/components/illustrations/kit";
 import { Archive } from "@/components/interactions/Archive";
 import type { LocationId } from "@/content/types";
 import { audio, type SceneId } from "@/lib/audio-engine";
-import { useProgress } from "@/store/progress";
+import { useMapComplete, useProgress } from "@/store/progress";
 import { useSound } from "@/store/sound";
 import { useUi } from "@/store/ui";
 import { Hud } from "./Hud";
@@ -29,6 +29,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const { iris, x, y, set } = useTravel();
   const ready = useUi((s) => s.ready);
   const here = places.find((p) => path.startsWith(p.prefix));
+  const mapComplete = useMapComplete();
   const first = useRef(true);
 
   // Saved progress lives in this browser and is read once, after the page has drawn.
@@ -57,8 +58,11 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [here, path]);
 
   useEffect(() => {
-    if (ready && here?.visit) useProgress.getState().visit(here.visit);
-  }, [ready, here]);
+    if (!ready || !here?.visit) return;
+    // The last place cannot be reached by typing its address: it has to be found first.
+    if (here.visit === "unmapped" && !mapComplete) return;
+    useProgress.getState().visit(here.visit);
+  }, [ready, here, mapComplete]);
 
   // Open the iris on arrival.
   useEffect(() => {

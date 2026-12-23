@@ -53,6 +53,8 @@ export interface ProgressState {
   eggs: EggId[];
   symbols: SymbolId[];
   notes: string;
+  /** What the visitor wrote on the last map. */
+  nextQuestion: string;
   lampClicks: number;
   events: GameEvent[];
 }
@@ -68,7 +70,7 @@ const freshObservatory = (): ObservatoryState => ({
 
 export const freshProgress = (): ProgressState => ({
   reporterName: "", introSeen: false, startedAt: 0, visited: [], stamps: [], case001: freshCase(),
-  observatory: freshObservatory(), ciphers: [], experiments: [], eggs: [], symbols: [], notes: "", lampClicks: 0, events: [],
+  observatory: freshObservatory(), ciphers: [], experiments: [], eggs: [], symbols: [], notes: "", nextQuestion: "", lampClicks: 0, events: [],
 });
 
 export interface ProgressActions {
@@ -82,6 +84,7 @@ export interface ProgressActions {
   solveCipher: (cipher: CipherId) => boolean;
   exploreExperiment: (experiment: ExperimentId) => void;
   setNotes: (notes: string) => void;
+  askNext: (question: string) => void;
   clickLamp: () => number;
   updateObservatory: (patch: Partial<ObservatoryState>, step?: string) => void;
 
@@ -157,6 +160,7 @@ export const useProgress = create<ProgressState & ProgressActions>()(
           record("experiment.explored", experiment);
         },
         setNotes: (notes) => set({ notes: notes.slice(0, 8000) }),
+        askNext: (question) => set({ nextQuestion: question.trim().slice(0, 120) }),
         clickLamp: () => {
           const lampClicks = get().lampClicks + 1;
           set({ lampClicks });
