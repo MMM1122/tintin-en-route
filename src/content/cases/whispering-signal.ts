@@ -49,3 +49,16 @@ export const roofLetter = [
   "M. Aldric, first keeper",
 ];
 
+
+/** What the notebook says about the next step, and small remarks about the summit. */
+export const arrival = {
+  signal: "The dish has been scribbling since nine. It looks like nonsense.",
+  figures: "It repeats. Now see what it draws on the round glass, inside.",
+  predict: "Four nights, four figures. What comes fifth?",
+  pulses: "The fifth figure came. Then something else did.",
+  explain: "The Professor is quite sure what is sending it. She has a log.",
+  done: "It was on the roof. The wind is still winding it.",
+  star: "It is a very good star, blue-white and steady. It rises over the south ridge a little earlier each evening, like everything else up there.",
+  roof: "A brass box on the ridge of the dome, with three little sails that turn in the wind. Everyone says it is a lightning conductor. Nobody can say who told them.",
+  after: "Professor Finch has cancelled the plaque. She has kept the hat on, though. She says there is another box on the next mountain.",
+};
