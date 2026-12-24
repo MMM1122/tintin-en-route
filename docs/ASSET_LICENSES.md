@@ -30,7 +30,7 @@ Self-hosted in `src/fonts`. The full licence texts are in `src/fonts/licenses`.
 
 ## Software shipped to the visitor
 
-Next.js, React, React DOM, Zustand and Tailwind CSS, all under the MIT licence.
+Next.js, React, React DOM, Zustand, Tailwind CSS and `@vercel/analytics`, all under the MIT licence.
 
 ## Characters and story
 

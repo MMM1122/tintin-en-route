@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Shell } from "@/components/ui/Shell";
@@ -17,6 +18,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${title.variable} ${sans.variable} ${type.variable} ${hand.variable}`}>
       <body>
         <Shell>{children}</Shell>
+        {/* Counts page views. Only Vercel serves the script, so other hosts and local builds leave it out. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

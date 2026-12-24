@@ -2,7 +2,7 @@
 
 For developers and researchers. Nothing in this document is shown to players.
 
-**Status: conceptual.** The site is a story. It has not been validated as a measure of anything, no study has been run with it, and it collects and transmits no data. The ideas below are possibilities, not findings.
+**Status: conceptual.** The site is a story. It has not been validated as a measure of anything, no study has been run with it, and it collects and transmits no record of play. (The copy hosted on Vercel counts page views, which say nothing about how anyone reasoned.) The ideas below are possibilities, not findings.
 
 ## 1. What the case was built to show
 
@@ -38,7 +38,7 @@ The page explains seven ideas in two or three sentences each. These are the sour
 
 Event types: `visit`, `evidence.found`, `evidence.inspected`, `witness.asked`, `hypothesis.created`, `hypothesis.revised`, `link.made`, `link.removed`, `compare`, `insight.found`, `question.reframed`, `statement.audited`, `theory.filed`, `case.solved`, `cipher.solved`, `experiment.explored`, `observatory.step`, `egg.found`, `symbol.found`.
 
-The journal's reset button erases the list. There is no network code that could send it.
+The journal's reset button erases the list. No code in the site sends it anywhere.
 
 `summarise()` turns the list into counts. It deliberately produces no score, no comparison with other people and no category.
 

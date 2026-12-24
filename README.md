@@ -4,7 +4,7 @@
 
 An illustrated adventure to walk around in. You are a reporter in the harbour town of Bellhaven. A telegram has vanished from a locked train compartment, something on a mountain whispers at nine every evening, and the dog knows more than he is letting on.
 
-Everything runs in the browser. There is no server code, no account, no database, no paid service and no tracking. Every picture is drawn in code and every sound is made while you listen.
+Everything runs in the browser. There is no server code, no account, no database and no paid service. What a player does in the story never leaves their browser. On Vercel, page views are counted with Vercel Web Analytics; anywhere else, nothing is counted. Every picture is drawn in code and every sound is made while you listen.
 
 > This is an independent, original work. It is inspired by the general spirit of mid-century European adventure comics. It uses no characters, artwork, stories or music from any of them, and it is not affiliated with or endorsed by any rights holder.
 
